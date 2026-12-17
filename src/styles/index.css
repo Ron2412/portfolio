@@ -1,0 +1,547 @@
+@import 'tailwindcss';
+@import './tokens.css';
+
+@theme inline {
+  --color-bg-recessed: var(--color-bg-recessed);
+  --color-bg: var(--color-bg);
+  --color-surface: var(--color-surface);
+  --color-surface-elevated: var(--color-surface-elevated);
+  --color-surface-active: var(--color-surface-active);
+
+  --color-border-subtle: var(--color-border-subtle);
+  --color-border: var(--color-border);
+  --color-border-strong: var(--color-border-strong);
+
+  --color-text-primary: var(--color-text-primary);
+  --color-text-secondary: var(--color-text-secondary);
+  --color-text-tertiary: var(--color-text-tertiary);
+  --color-text-muted: var(--color-text-muted);
+  --color-accent: var(--color-accent);
+  --color-accent-hover: var(--color-accent-hover);
+  --color-accent-active: var(--color-accent-active);
+  --color-accent-secondary: var(--color-accent-secondary);
+  --color-accent-muted: var(--color-accent-muted);
+  --color-error: var(--color-error);
+
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+}
+
+@layer base {
+  html {
+    background-color: var(--color-bg);
+    color: var(--color-text-primary);
+    font-family: var(--font-sans);
+    font-size: 100%;
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: #080808;
+    color: var(--color-text-primary);
+    overflow-x: hidden;
+    font-feature-settings: 'kern' 1;
+  }
+
+  ::selection {
+    background-color: var(--color-accent-selection);
+    color: var(--color-text-primary);
+  }
+
+  :focus-visible {
+    outline: 1.5px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-border-strong);
+}
+
+@keyframes cursor-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes packet-flow {
+  0% {
+    stroke-dashoffset: 64;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-cursor-blink {
+  animation: cursor-blink 1.05s steps(1, end) infinite;
+}
+
+.animate-packet-flow {
+  stroke-dasharray: 6 26;
+  animation: packet-flow 3.4s linear infinite;
+}
+
+/* Continuous page canvas — shared by hero, content sections and footer */
+.site-shell {
+  position: relative;
+  isolation: isolate;
+  background-color: #080808;
+}
+
+/* Soft veil that lets the sticky navbar sit on the page without a hard band */
+.nav-veil {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 96px;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    rgba(8, 8, 8, 0.98) 0%,
+    rgba(8, 8, 8, 0.9) 38%,
+    rgba(8, 8, 8, 0.55) 68%,
+    rgba(8, 8, 8, 0) 100%
+  );
+}
+
+.site-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background-color: #080808;
+  background-image:
+    radial-gradient(
+      58% 20% at 82% 3%,
+      rgba(255, 122, 26, 0.11) 0%,
+      rgba(255, 122, 26, 0.035) 42%,
+      transparent 74%
+    ),
+    radial-gradient(
+      48% 17% at 8% 14%,
+      rgba(16, 16, 16, 0.95) 0%,
+      transparent 72%
+    ),
+    radial-gradient(
+      62% 18% at 12% 36%,
+      rgba(16, 16, 16, 0.82) 0%,
+      rgba(255, 122, 26, 0.03) 48%,
+      transparent 76%
+    ),
+    radial-gradient(
+      52% 16% at 90% 56%,
+      rgba(255, 122, 26, 0.06) 0%,
+      transparent 74%
+    ),
+    radial-gradient(
+      58% 20% at 18% 76%,
+      rgba(16, 16, 16, 0.85) 0%,
+      transparent 74%
+    ),
+    radial-gradient(
+      62% 19% at 76% 94%,
+      rgba(255, 122, 26, 0.065) 0%,
+      rgba(255, 122, 26, 0.02) 46%,
+      transparent 76%
+    ),
+    linear-gradient(180deg, #080808 0%, #0a0a0a 34%, #090909 66%, #080808 100%);
+}
+
+/* Faint technical grid */
+.site-backdrop::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(245, 242, 237, 0.032) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(245, 242, 237, 0.032) 1px, transparent 1px);
+  background-size: 72px 72px;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 0, 0, 0.8) 9%,
+    rgba(0, 0, 0, 0.62) 52%,
+    rgba(0, 0, 0, 0.8) 90%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 0, 0, 0.8) 9%,
+    rgba(0, 0, 0, 0.62) 52%,
+    rgba(0, 0, 0, 0.8) 90%,
+    transparent 100%
+  );
+}
+
+/* Extremely subtle grain to keep large dark areas from feeling flat */
+.site-backdrop::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+  opacity: 0.032;
+}
+
+.network-fade {
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    rgba(0, 0, 0, 0.86) 54%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    rgba(0, 0, 0, 0.86) 54%,
+    transparent 100%
+  );
+}
+
+.network-paused .animate-packet-flow {
+  animation-play-state: paused;
+}
+
+/* Network background layers: the spotlight moves composited layers only */
+.network-parallax {
+  will-change: transform;
+}
+
+.network-pointer {
+  will-change: transform;
+}
+
+.network-glow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 640px;
+  height: 640px;
+  border-radius: 999px;
+  background: radial-gradient(
+    circle,
+    rgba(255, 122, 26, 0.14) 0%,
+    rgba(255, 122, 26, 0.06) 34%,
+    rgba(255, 122, 26, 0) 70%
+  );
+  opacity: 0;
+  pointer-events: none;
+  transform: translate3d(-9999px, -9999px, 0);
+  will-change: transform, opacity;
+}
+
+.network-accent {
+  opacity: 0;
+  pointer-events: none;
+  will-change: opacity;
+}
+
+.network-spotlight {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 560px;
+  height: 560px;
+  overflow: hidden;
+  pointer-events: none;
+  transform: translate3d(-9999px, -9999px, 0);
+  -webkit-mask-image: radial-gradient(
+    circle at center,
+    #000 0%,
+    rgba(0, 0, 0, 0.6) 45%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    circle at center,
+    #000 0%,
+    rgba(0, 0, 0, 0.6) 45%,
+    transparent 100%
+  );
+  will-change: transform;
+}
+
+.network-spotlight__mesh {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--network-w, 100%);
+  height: var(--network-h, 100%);
+  max-width: none;
+  will-change: transform;
+}
+
+/* Custom pixel cursor */
+.has-custom-cursor,
+.has-custom-cursor * {
+  cursor: none !important;
+}
+
+/* Text fields keep their native pointer so selection and editing stay normal. */
+.has-custom-cursor
+  input:not([type='button']):not([type='submit']):not([type='reset']):not(
+    [type='checkbox']
+  ):not([type='radio']):not([type='range']):not([type='color']):not(
+    [type='file']
+  ),
+.has-custom-cursor textarea,
+.has-custom-cursor [contenteditable='true'],
+.has-custom-cursor [data-cursor='text'] {
+  cursor: text !important;
+}
+
+.has-custom-cursor select,
+.has-custom-cursor [data-cursor='native'] {
+  cursor: auto !important;
+}
+
+.pxc {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+}
+
+.pxc * {
+  pointer-events: none;
+}
+
+.pxc-cursor,
+.pxc-trail,
+.pxc-burst {
+  position: absolute;
+  top: 0;
+  left: 0;
+  will-change: transform;
+}
+
+.pxc-cursor {
+  color: var(--color-cursor);
+  opacity: 0;
+  transition: opacity 140ms ease;
+}
+
+.pxc-cursor[data-visible='true'] {
+  opacity: 1;
+}
+
+.pxc-cursor[data-state='native'] {
+  opacity: 0;
+}
+
+/* Stepped pixel arrow */
+.pxc-arrow {
+  display: block;
+  width: 12px;
+  height: 19px;
+  overflow: visible;
+  transform-origin: 0 0;
+  filter: drop-shadow(0 0 4px rgba(255, 122, 26, 0.32));
+  transition:
+    opacity 120ms ease,
+    scale 180ms var(--ease-out),
+    filter 180ms ease;
+}
+
+.pxc-cursor[data-state='link'] .pxc-arrow {
+  scale: 1.08;
+}
+
+.pxc-cursor[data-state='button'] .pxc-arrow {
+  scale: 1.28;
+  filter: drop-shadow(0 0 7px rgba(255, 122, 26, 0.45));
+}
+
+.pxc-cursor[data-state='view'] .pxc-arrow,
+.pxc-cursor[data-state='image'] .pxc-arrow {
+  opacity: 0;
+  scale: 0.65;
+}
+
+.pxc-cursor[data-pressed='true'] .pxc-arrow {
+  scale: 0.86;
+}
+
+.pxc-cursor[data-pressed='true'][data-state='button'] .pxc-arrow {
+  scale: 1.12;
+}
+
+/* Link hover pip */
+.pxc-link-pip {
+  position: absolute;
+  top: 16px;
+  left: 13px;
+  height: 3px;
+  width: 3px;
+  background: var(--color-cursor);
+  opacity: 0;
+  scale: 0;
+  transition:
+    opacity 140ms ease,
+    scale 180ms var(--ease-out);
+}
+
+.pxc-cursor[data-state='link'] .pxc-link-pip {
+  opacity: 0.9;
+  scale: 1;
+}
+
+/* Project card pill: VIEW ↗ */
+.pxc-pill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  translate: -50% -50%;
+  scale: 0.72;
+  opacity: 0;
+  padding: 6px 9px;
+  background: var(--color-cursor);
+  color: #170b02;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  clip-path: polygon(
+    0 3px,
+    3px 3px,
+    3px 0,
+    calc(100% - 3px) 0,
+    calc(100% - 3px) 3px,
+    100% 3px,
+    100% calc(100% - 3px),
+    calc(100% - 3px) calc(100% - 3px),
+    calc(100% - 3px) 100%,
+    3px 100%,
+    3px calc(100% - 3px),
+    0 calc(100% - 3px)
+  );
+  transition:
+    opacity 130ms ease,
+    scale 180ms var(--ease-out);
+}
+
+.pxc-cursor[data-state='view'] .pxc-pill {
+  opacity: 1;
+  scale: 1;
+}
+
+.pxc-cursor[data-pressed='true'][data-state='view'] .pxc-pill {
+  scale: 0.94;
+}
+
+.pxc-pill-arrow {
+  font-size: 11px;
+  line-height: 1;
+}
+
+/* Image hover frame */
+.pxc-frame-img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 46px;
+  width: 46px;
+  translate: -50% -50%;
+  opacity: 0;
+  scale: 0.78;
+  filter: drop-shadow(0 0 6px rgba(255, 122, 26, 0.3));
+  transition:
+    opacity 140ms ease,
+    scale 200ms var(--ease-out);
+}
+
+.pxc-frame-img span {
+  position: absolute;
+  height: 9px;
+  width: 9px;
+  border: 0 solid var(--color-cursor);
+}
+
+.pxc-frame-img span:nth-child(1) {
+  top: 0;
+  left: 0;
+  border-top-width: 2px;
+  border-left-width: 2px;
+}
+
+.pxc-frame-img span:nth-child(2) {
+  top: 0;
+  right: 0;
+  border-top-width: 2px;
+  border-right-width: 2px;
+}
+
+.pxc-frame-img span:nth-child(3) {
+  bottom: 0;
+  right: 0;
+  border-right-width: 2px;
+  border-bottom-width: 2px;
+}
+
+.pxc-frame-img span:nth-child(4) {
+  bottom: 0;
+  left: 0;
+  border-bottom-width: 2px;
+  border-left-width: 2px;
+}
+
+.pxc-cursor[data-state='image'] .pxc-frame-img {
+  opacity: 1;
+  scale: 1;
+}
+
+.pxc-cursor[data-pressed='true'][data-state='image'] .pxc-frame-img {
+  scale: 0.92;
+}
+
+/* Trail + click burst particles */
+.pxc-trail,
+.pxc-burst {
+  height: 3px;
+  width: 3px;
+  margin: -1.5px 0 0 -1.5px;
+  background: var(--color-cursor);
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-cursor-blink,
+  .animate-packet-flow {
+    animation: none !important;
+  }
+}

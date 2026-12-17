@@ -1,0 +1,44 @@
+:root {
+  /* Continuous canvas & surfaces */
+  --color-bg-recessed: #0b0b0b;
+  --color-bg: #080808;
+  --color-surface: #101010;
+  --color-surface-elevated: #171615;
+  --color-surface-active: #1f1d1b;
+
+  /* Borders & hairlines */
+  --color-border-subtle: #191817;
+  --color-border: #242220;
+  --color-border-strong: #37332f;
+
+  /* Warm editorial typography & accents */
+  --color-text-primary: #f5f2ed;
+  --color-text-secondary: #c6c0b8;
+  --color-text-tertiary: #a49d95;
+  --color-text-muted: #817a72;
+  --color-accent: #ff7a1a;
+  --color-accent-hover: #ff974d;
+  --color-accent-active: #ea6a10;
+  --color-accent-secondary: #ffb26e;
+  --color-accent-muted: #ff7a1a1a;
+  --color-accent-selection: #ff7a1a2e;
+  --color-error: #ff8585;
+
+  /* Cursor */
+  --color-cursor: #ff7a1a;
+
+  /* Typography families */
+  --font-sans:
+    'Sora', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono:
+    'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    monospace;
+
+  /* Motion tokens */
+  --duration-micro: 150ms;
+  --duration-ui: 250ms;
+  --duration-entrance: 400ms;
+  --duration-ambient: 700ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+}
