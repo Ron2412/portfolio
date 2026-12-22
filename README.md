@@ -76,4 +76,4 @@ public/                  # favicon.svg and resume.pdf
 
 ## Notes
 
-Before publishing, replace the generated placeholder `public/resume.pdf` and the placeholder email address in `src/data/portfolio.ts`. Some project descriptions are also marked as placeholders in the same file.
+Before publishing, replace the generated placeholder `public/resume.pdf` and the placeholder email address in `src/data/portfolio.ts`.

@@ -16,7 +16,7 @@ export function Work() {
         label="Work"
         title="Selected Work"
         headingId="work-heading"
-        description="Backend services, distributed systems and infrastructure projects — each one focused on behavior under real constraints."
+        description="Full-stack platforms and immersive educational tools — built end to end with a focus on clean data flow and reliable systems."
       />
 
       <div className="mt-12 grid gap-6 md:grid-cols-2">

@@ -11,49 +11,32 @@ export const projects: Project[] = [
     id: 'stock-x',
     title: 'Stock-X',
     summary:
-      'Real-time market and order engine focused on keeping order state consistent — and recovering cleanly when a node dies mid-failover.',
-    status: 'in-progress',
-    tags: ['Go', 'PostgreSQL', 'Redis', 'gRPC'],
-    highlight: 'Active build · Real-time market & order engine',
-    featured: true,
-  },
-  {
-    id: 'distributed-kv-raft',
-    title: 'Fault-Tolerant Key-Value Store',
-    summary:
-      'Exploring leader election, log replication, and state-machine safety across a multi-node cluster with simulated network partitions.',
-    status: 'in-progress',
-    tags: ['Go', 'Raft Consensus', 'gRPC', 'Docker'],
-    highlight: 'Placeholder · Active systems build',
-    featured: true,
-  },
-  {
-    id: 'cloud-iac-baseline',
-    title: 'Modular AWS Infrastructure Baseline',
-    summary:
-      'Composable Terraform modules for isolated VPC networking, container orchestration, IAM least-privilege roles, and automated CI/CD deployment pipelines.',
-    status: 'in-progress',
-    tags: ['Terraform', 'AWS', 'GitHub Actions', 'Linux'],
-    highlight: 'Placeholder · Infrastructure & DevOps',
-    featured: true,
-  },
-  {
-    id: 'telemetry-ingestion-api',
-    title: 'High-Throughput Telemetry Ingestion Service',
-    summary:
-      'Asynchronous backend API designed for structured event ingestion, worker-queue buffering, rate limiting, and health observability endpoints.',
+      'A stock analysis platform for Indian equities with a FastAPI backend, React/Vite frontend, and PostgreSQL for persistent market data.',
     status: 'completed',
-    tags: ['TypeScript', 'Node.js', 'PostgreSQL', 'Redis'],
-    highlight: 'Placeholder · Backend architecture',
+    tags: ['FastAPI', 'React', 'PostgreSQL', 'NSE Data'],
+    highlight: 'Full-stack · Indian equity analysis',
+    highlights: [
+      'Built a data ingestion and normalization pipeline using NSE market data, mapping varying source fields into a canonical schema for reliable storage and querying.',
+      'Implemented REST APIs for stock listing, historical data retrieval, and latest market data using SQLAlchemy models and indexed database queries.',
+      'Added historical data caching and idempotent ingestion to reduce repeated fetching and keep database records consistent.',
+      'Added technical analysis features including Simple Moving Average overlays with configurable 20, 50, and 200-period windows.',
+    ],
+    featured: true,
   },
   {
-    id: 'container-runtime-lab',
-    title: 'Linux Namespaces & Container Sandbox',
+    id: 'vr-educational-lab',
+    title: 'VR Educational Lab',
     summary:
-      'Minimal educational runtime demonstrating process isolation using cgroups, PID/mount namespaces, and virtual Ethernet pairs.',
+      'A Meta Quest 3 VR application that turns the fetch-decode-execute cycle into an interactive, multiplayer educational experience.',
     status: 'completed',
-    tags: ['C / Linux', 'Namespaces', 'cgroups', 'Networking'],
-    highlight: 'Placeholder · Systems internals',
+    tags: ['Unity 6', 'C#', 'Meta Quest 3', 'Photon Fusion', 'Meta XR SDK'],
+    highlight: 'XR · Computer architecture education',
+    highlights: [
+      'Developed a VR application for Meta Quest 3 to visualize the fetch-decode-execute cycle as an interactive educational experience.',
+      'Implemented real-time multiplayer with Photon Fusion, synchronizing data-flow animations across RAM, registers, and the CPU pipeline.',
+      'Integrated Meta XR SDK for spatial navigation, letting users explore and interact with a 3D motherboard environment.',
+    ],
+    featured: true,
   },
 ];
 
@@ -65,6 +48,19 @@ export const focusAreas = [
 ] as const;
 
 export const experienceItems: ExperienceItem[] = [
+  {
+    id: 'ieee-sps-pdeu',
+    role: 'Software Engineer Intern',
+    organization: 'IEEE Signal Processing Society (SPS)',
+    period: '15 May 2026 – 30 June 2026',
+    location: 'PDEU, Gandhinagar, Gujarat',
+    summary:
+      'Worked on the backend and operations side of a React Native application as part of the IEEE Signal Processing Society (SPS) team.',
+    highlights: [
+      'Contributed to backend development and API integration supporting communication between the mobile frontend and backend services.',
+      'Worked on application operations, debugging, testing, and deployment-related tasks to improve reliability and maintainability.',
+    ],
+  },
   {
     id: 'aws-student-builder',
     role: 'Student Builder Groups Leader',
@@ -88,19 +84,6 @@ export const experienceItems: ExperienceItem[] = [
     highlights: [
       'Coordinating coding sessions, technical talks, and collaborative engineering events',
       'Helping bridge academic coursework with practical software and systems skills',
-    ],
-  },
-  {
-    id: 'ieee-sps-pdeu',
-    role: 'Research / Engineering Intern',
-    organization: 'IEEE Signal Processing Society (SPS) @ PDEU',
-    period: 'Internship',
-    location: 'PDEU',
-    summary:
-      'Completed an internship focused on applied signal processing workflows, algorithmic experimentation, and structured technical problem-solving.',
-    highlights: [
-      'Implemented and evaluated computational pipelines on structured datasets',
-      'Documented experimental findings and collaborated within an academic research setting',
     ],
   },
 ];

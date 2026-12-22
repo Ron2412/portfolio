@@ -7,6 +7,7 @@ export interface Project {
   status: ProjectStatus;
   tags: string[];
   highlight?: string;
+  highlights: string[];
   featured?: boolean;
 }
 

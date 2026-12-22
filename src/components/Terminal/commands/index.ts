@@ -273,7 +273,7 @@ export const COMMANDS: CommandDefinition[] = [
               },
               {
                 label: 'Current focus',
-                value: `${focus} — building Stock-X`,
+                value: `${focus} — Stock-X & VR Educational Lab`,
               },
               {
                 label: 'Technical interests',
@@ -308,7 +308,7 @@ export const COMMANDS: CommandDefinition[] = [
     run: () => ({
       blocks: [
         text(
-          '☕ Brewing coffee… fuel for late-night debugging and failover tests.',
+          '☕ Brewing coffee… fuel for late-night debugging sessions.',
           'accent',
         ),
       ],

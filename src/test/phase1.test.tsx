@@ -56,7 +56,7 @@ describe('Phase 1: Foundation shell, routing, navigation & accessibility', () =>
     );
 
     expect(
-      await screen.findByRole('heading', { name: /Case study: stock-x/i }),
+      await screen.findByRole('heading', { name: 'Stock-X' }),
     ).toBeInTheDocument();
     expect(
       screen.getByRole('link', { name: /Back to Selected Work/i }),

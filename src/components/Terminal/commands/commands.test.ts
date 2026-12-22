@@ -68,19 +68,19 @@ describe('terminal command registry', () => {
     expect(featuredBlock?.kind).toBe('projects');
     if (featuredBlock?.kind !== 'projects') return;
 
-    expect(
-      featuredBlock.projects.some((project) => project.title === 'Stock-X'),
-    ).toBe(true);
+    expect(featuredBlock.projects.map((project) => project.title)).toEqual([
+      'Stock-X',
+      'VR Educational Lab',
+    ]);
     expect(featuredBlock.projects.every((project) => project.featured)).toBe(
       true,
     );
-    expect(textOf(featured)).toContain('projects --all');
 
     const all = runCommand('projects --all');
     const allBlock = blocksOf(all, 'projects')[0];
     expect(allBlock?.kind).toBe('projects');
     if (allBlock?.kind !== 'projects') return;
-    expect(allBlock.projects.length).toBeGreaterThan(
+    expect(allBlock.projects.length).toBeGreaterThanOrEqual(
       featuredBlock.projects.length,
     );
   });

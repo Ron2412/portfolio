@@ -13,9 +13,9 @@ export function Experience() {
       <SectionIntro
         index="04"
         label="Experience"
-        title="Building in Public"
+        title="Engineering in Practice"
         headingId="experience-heading"
-        description="Community leadership and technical work alongside my engineering coursework."
+        description="Software engineering experience and community leadership, applying backend and systems work beyond the classroom."
       />
 
       <ol className="mt-12 space-y-4">

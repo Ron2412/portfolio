@@ -1,7 +1,7 @@
 export const heroContent = {
   name: 'Ronak Das',
   intro:
-    "I build backend services and the infrastructure they run on. Right now I'm building Stock-X, a real-time market and order engine — and testing how it recovers when a node dies mid-failover.",
+    'I build backend services and the tools around them. My recent work includes Stock-X, a stock analysis platform for Indian equities, and a VR lab that visualizes the fetch-decode-execute cycle.',
   primaryCta: {
     label: 'Explore my work',
     href: '#work',
